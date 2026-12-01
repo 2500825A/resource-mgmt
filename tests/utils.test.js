@@ -96,31 +96,31 @@ jest.mock('fs', () => ({
       // Verify success message and that the last resource matches our input
       expect(response.message).toEqual('Resource updated successfully!');
       expect(response.resource.name).toEqual('Edited Resource Name');
-      });
+   });
 
       it('deleteResource should delete resource', async () => {
-      const mockData = JSON.stringify([
-         {
-            name: 'Test Resource',
-            location: 'Room 101',
-            description: 'Projector and screen',
-            owner: 'user@example.com',
-            id: 1
-         }
-      ]);
-      fs.readFile.mockResolvedValue(mockData);
-      fs.writeFile.mockResolvedValue();
+         const mockData = JSON.stringify([
+            {
+               name: 'Test Resource',
+               location: 'Room 101',
+               description: 'Projector and screen',
+               owner: 'user@example.com',
+               id: 1
+            }
+         ]);
+         fs.readFile.mockResolvedValue(mockData);
+         fs.writeFile.mockResolvedValue();
 
-      const req = { params: { id: 1 } };
-      const res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
+         const req = { params: { id: 1 } };
+         const res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
 
-      await deleteResource(req, res);
-      expect(res.status).toHaveBeenCalledWith(200);
+         await deleteResource(req, res);
+         expect(res.status).toHaveBeenCalledWith(200);
 
-      // Extract the response
-      const response = res.json.mock.calls[0][0];
+         // Extract the response
+         const response = res.json.mock.calls[0][0];
 
-      // Verify success message
-      expect(response.message).toEqual('Resource deleted successfully!');
+         // Verify success message
+         expect(response.message).toEqual('Resource deleted successfully!');
       });
 });
